@@ -3,21 +3,26 @@ from ex2.Magical import Magical
 from ex2.Combatable import Combatable
 
 class EliteCard (Card, Magical, Combatable):
-    def __init__(self, name, cost, rarity, attack_power, defense, hp):
+    def __init__(self, name, cost, rarity, attack_power, defense, hp, mana):
         super().__init__(name, cost, rarity)
 
-        self.attack = attack_power
+        self.attack_power = attack_power
         self.defense = defense
         self.hp = hp
+        self.mana = mana
     
-    def play(self, game_state: dict)-> dict:
-        pass
-    
+    def play(self, game_state: dict) -> dict:
+        return {
+            'card': self.name,
+            'cost': self.cost,
+            'status': 'played'
+        }
+        
     def attack(self, target)-> dict:
         return {
             'attacker': self.name,
             'target' : target,
-            'damage': self.attack,
+            'damage': self.attack_power,
             'combat_type': 'melee'
         }
         
@@ -55,8 +60,15 @@ class EliteCard (Card, Magical, Combatable):
             'total_mana': self.mana
         }
     
-    def get_combat_stats(self)-> dict:
-        pass
-
-    def get_magic_stats(self)-> dict:
-        pass
+    def get_combat_stats(self) -> dict:
+        return {
+            'attack_power': self.attack_power,
+            'defense': self.defense,
+            'hp': self.hp
+        }
+    
+    
+    def get_magic_stats(self) -> dict:
+        return {
+            'mana': self.mana
+        }
